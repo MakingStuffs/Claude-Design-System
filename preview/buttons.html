@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Buttons" subtitle="Primary · secondary · ghost · destructive · pill" viewport="700x120" -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:var(--font-sans);color:var(--fg);}
+  .wrap{padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .btn{font-family:var(--font-sans);font-weight:700;font-size:14px;padding:10px 18px;border-radius:14px;border:0;cursor:pointer;transition:all .18s ease-out;letter-spacing:-0.005em;}
+  .primary{background:#4DCF7D;color:#052E16;box-shadow:var(--shadow-green);}
+  .primary:hover{background:#22C55E;}
+  .secondary{background:#F5F5F6;color:#14532D;}
+  .secondary:hover{background:#E5E7EB;}
+  .ghost{background:transparent;color:#14532D;border:1px solid #E5E7EB;}
+  .ghost:hover{background:var(--green-50);}
+  .destr{background:#E94B4B;color:#fff;}
+  .disabled{background:#BBF7D0;color:#14532D;opacity:.5;cursor:not-allowed;box-shadow:none;}
+  .pill{border-radius:9999px;}
+</style></head>
+<body>
+  <div class="wrap">
+    <button class="btn primary">Start a project</button>
+    <button class="btn secondary">See our work</button>
+    <button class="btn ghost">Read more</button>
+    <button class="btn destr">Delete</button>
+    <button class="btn primary disabled">Sending…</button>
+    <button class="btn primary pill">Get in touch</button>
+  </div>
+</body></html>

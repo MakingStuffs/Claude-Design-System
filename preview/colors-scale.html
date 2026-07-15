@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Green scale" subtitle="Tailwind-aligned 50 → 950" viewport="700x150" -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Green scale</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:var(--font-sans);color:var(--fg);}
+  .wrap{padding:20px 24px;}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;}
+  .s{height:88px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 8px;color:#052E16;font-size:10px;font-family:var(--font-mono);}
+  .s.dark{color:#fff;}
+  .s b{display:block;font-family:var(--font-sans);font-weight:700;font-size:11px;}
+</style></head>
+<body>
+  <div class="wrap">
+    <div class="scale">
+      <div class="s" style="background:#F0FDF4"><b>50</b>F0FDF4</div>
+      <div class="s" style="background:#DCFCE7"><b>100</b>DCFCE7</div>
+      <div class="s" style="background:#BBF7D0"><b>200</b>BBF7D0</div>
+      <div class="s" style="background:#86EFAC"><b>300</b>86EFAC</div>
+      <div class="s" style="background:#4ADE80"><b>400</b>4ADE80</div>
+      <div class="s" style="background:#22C55E"><b>500</b>22C55E</div>
+      <div class="s dark" style="background:#16A34A"><b>600</b>16A34A</div>
+      <div class="s dark" style="background:#15803D"><b>700</b>15803D</div>
+      <div class="s dark" style="background:#166534"><b>800</b>166534</div>
+      <div class="s dark" style="background:#14532D"><b>900</b>14532D</div>
+      <div class="s dark" style="background:#052E16"><b>950</b>052E16</div>
+    </div>
+  </div>
+</body></html>

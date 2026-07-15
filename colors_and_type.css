@@ -1,0 +1,236 @@
+/* Making Stuffs — Design Tokens
+   Typography + color system. Load this on any page that needs the brand.
+   Font: Lato (Google Fonts) — weights 100, 300, 400, 700, 900.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400;1,700&display=swap");
+
+:root {
+  /* ——————————————————————————————————————————
+     COLOR PRIMITIVES
+     ——————————————————————————————————————————*/
+
+  /* Brand greens */
+  --brand-green:  #4DCF7D; /* hsl(142 58% 56%) — primary CTA, accent */
+  --forest-green: #14532D; /* logo bg, highest-emphasis text, green-950 */
+  --focus-green:  #16A349; /* focus rings, interactive indicator */
+
+  /* Extended green scale (Tailwind-aligned) */
+  --green-50:  #F0FDF4;
+  --green-100: #DCFCE7;
+  --green-200: #BBF7D0;
+  --green-300: #86EFAC;
+  --green-400: #4ADE80;
+  --green-500: #22C55E;
+  --green-600: #16A34A;
+  --green-700: #15803D;
+  --green-800: #166534;
+  --green-900: #14532D;
+  --green-950: #052E16;
+
+  /* Accent greens (gradient-only) */
+  --emerald-200: #A7F3D0;
+  --teal-200:    #99F6E4;
+
+  /* Neutrals */
+  --white:         #FFFFFF;
+  --muted-gray:    #F5F5F6; /* secondary surfaces */
+  --muted-fg:      #356347; /* subdued text on light */
+  --border:        #E5E7EB; /* dividers, input outlines */
+  --input:         #E5E7EB;
+
+  /* Destructive */
+  --destructive:    #E94B4B;
+  --destructive-fg: #FFFFFF;
+
+  /* ——————————————————————————————————————————
+     SEMANTIC COLOR TOKENS (light mode)
+     ——————————————————————————————————————————*/
+  --bg:            var(--white);
+  --bg-muted:      var(--muted-gray);
+  --bg-subtle:     var(--green-50);
+  --surface:       var(--white);
+  --surface-alt:   var(--green-100);
+
+  --fg:            #14532D;        /* primary foreground = forest green */
+  --fg-muted:      var(--muted-fg);
+  --fg-heading:    var(--green-950);
+  --fg-inverse:    var(--white);
+
+  --primary:       var(--brand-green);
+  --primary-fg:    var(--green-950);
+  --ring:          var(--focus-green);
+
+  --link:          inherit;
+  --link-hover:    inherit;
+
+  --nav-bg:        rgba(240, 253, 244, 0.70); /* green-50 at 70% */
+  --footer-bg:     var(--green-200);
+  --footer-alt-bg: var(--green-100);
+
+  --tag-bg:        var(--green-200);
+  --tag-fg:        var(--green-800);
+  --tag-accent-bg: var(--green-400);
+  --tag-accent-fg: var(--white);
+
+  /* ——————————————————————————————————————————
+     TYPOGRAPHY
+     ——————————————————————————————————————————*/
+  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale (Tailwind-aligned) */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+  --text-5xl:  3rem;      /* 48px */
+  --text-6xl:  3.75rem;   /* 60px */
+
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.625;
+  --leading-body:   1.75; /* 28px at base — leading-7 */
+
+  --tracking-tight:  -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.025em;
+
+  /* Weights */
+  --fw-thin:    100;
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* ——————————————————————————————————————————
+     RADIUS / SHAPE
+     ——————————————————————————————————————————*/
+  --radius:      1rem;                 /* 16px — cards, containers */
+  --radius-md:   calc(1rem - 2px);     /* 14px — buttons, inputs */
+  --radius-sm:   calc(1rem - 4px);     /* 12px — tags, badges */
+  --radius-xl:   0.75rem;              /* 12px — large cards (Tailwind) */
+  --radius-2xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* ——————————————————————————————————————————
+     SHADOWS (kept light and airy)
+     ——————————————————————————————————————————*/
+  --shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow:     0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --shadow-green: 0 8px 20px -6px rgba(34, 197, 94, 0.50); /* green-500/50 tint */
+
+  /* ——————————————————————————————————————————
+     SPACING / LAYOUT
+     ——————————————————————————————————————————*/
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --content-max: 1280px;  /* max-w-screen-xl */
+  --nav-pt-mobile:  7rem;  /* pt-28 */
+  --nav-pt-desktop: 10rem; /* pt-40 */
+
+  /* Signature gradient used on card thumbnails */
+  --gradient-thumb: linear-gradient(135deg, var(--emerald-200) 0%, var(--green-200) 50%, var(--teal-200) 100%);
+}
+
+/* Dark mode — green intensifies slightly for vibrancy */
+:root[data-theme="dark"] {
+  --bg:          #0B0A09;          /* hsl(20 14.3% 4.1%) */
+  --bg-muted:    #1A1917;
+  --surface:     #141311;
+  --fg:          #F2F2F2;          /* off-white */
+  --fg-heading:  #F2F2F2;
+  --fg-muted:    #9CA89F;
+  --primary:     #21C55E;          /* intensified green */
+  --ring:        #147F3C;
+  --border:      #2A2927;
+  --input:       #2A2927;
+}
+
+/* ——————————————————————————————————————————
+   SEMANTIC ELEMENT DEFAULTS
+   Opt-in: scope these with .ms-type or apply on html/body.
+   ——————————————————————————————————————————*/
+.ms-type, .ms-type *, body.ms-type {
+  font-family: var(--font-sans);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ms-type h1 {
+  font-size: var(--text-4xl);
+  font-weight: var(--fw-black);     /* extrabold — 900 */
+  color: var(--fg-heading);
+  margin-block: 1rem;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.ms-type h2 {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--fg-heading);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+}
+.ms-type h3 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--fg-heading);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+}
+.ms-type h4 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.ms-type h5 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.ms-type h6 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.ms-type p {
+  line-height: var(--leading-body);
+  color: var(--fg);
+}
+.ms-type a {
+  color: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+.ms-type a:hover {
+  text-decoration: underline;
+}
+.ms-type code, .ms-type kbd, .ms-type samp {
+  font-family: var(--font-mono);
+  background: var(--muted-gray);
+  padding: 0.2rem 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+.ms-type small { font-size: var(--text-sm); color: var(--fg-muted); }

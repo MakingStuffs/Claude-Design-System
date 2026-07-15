@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Shadow system" subtitle="sm → xl + green-tinted" viewport="700x170" -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Shadow system</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:var(--font-sans);color:var(--fg);}
+  .wrap{padding:26px 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .tile{height:64px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--muted-fg);}
+  .col{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .col b{font-size:11px;color:var(--fg-heading);}
+  .lbl{font-size:10px;color:var(--muted-fg);}
+</style></head>
+<body>
+  <div class="wrap">
+    <div class="col"><div class="tile" style="box-shadow:var(--shadow-sm)">sm</div><b>shadow-sm</b><div class="lbl">resting cards</div></div>
+    <div class="col"><div class="tile" style="box-shadow:var(--shadow)">base</div><b>shadow</b><div class="lbl">default</div></div>
+    <div class="col"><div class="tile" style="box-shadow:var(--shadow-md)">md</div><b>shadow-md</b><div class="lbl">hover lift</div></div>
+    <div class="col"><div class="tile" style="box-shadow:var(--shadow-lg)">lg</div><b>shadow-lg</b><div class="lbl">overlays</div></div>
+    <div class="col"><div class="tile" style="box-shadow:var(--shadow-green);background:#4DCF7D;color:#052E16;font-weight:700">green</div><b>shadow-green</b><div class="lbl">active CTA</div></div>
+  </div>
+</body></html>

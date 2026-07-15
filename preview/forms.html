@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Form inputs" subtitle="Text · email · error · select" viewport="700x220" -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Form inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:var(--font-sans);color:var(--fg);}
+  .wrap{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--fg-heading);}
+  input,textarea,select{font-family:var(--font-sans);font-size:14px;padding:10px 12px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;color:#14532D;outline:0;transition:border-color .15s,box-shadow .15s;}
+  input:focus{border-color:#16A349;box-shadow:0 0 0 3px rgba(22,163,73,.2);}
+  .err input{border-color:#E94B4B;}
+  .err .msg{font-size:12px;color:#E94B4B;font-weight:400;}
+  .help{font-size:12px;color:var(--muted-fg);font-weight:400;}
+</style></head>
+<body>
+  <div class="wrap">
+    <label>Name<input placeholder="Your name"><span class="help">How should we address you?</span></label>
+    <label>Email<input type="email" value="hello@making.stuffs"><span class="help">We'll reply within one working day.</span></label>
+    <label class="err">Phone<input value="not-a-number"><span class="msg">That doesn't look like a phone number.</span></label>
+    <label>Project type<select><option>Website build</option><option>Software rescue</option><option>Consultancy</option></select></label>
+  </div>
+</body></html>

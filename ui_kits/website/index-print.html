@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making Stuffs — Print</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="kit.css?v=2">
+<link rel="icon" type="image/png" href="../../assets/logo-square-dark.png">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+
+  html, body { background: #fff !important; }
+
+  /* Force background colours / gradients to print */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  @media print {
+    /* Kill animations & motion */
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Hide the drifting squares — they're visual noise on paper */
+    .ms-anim { display: none !important; }
+
+    /* Un-sticky the nav so it doesn't repeat on every page */
+    .ms-nav {
+      position: static !important;
+      margin: 0 auto 16px !important;
+      box-shadow: none !important;
+      background: #F0FDF4 !important;
+      border: 1px solid #BBF7D0 !important;
+    }
+
+    /* Tighten vertical rhythm for print */
+    .ms-hero    { padding: 32px 0 40px !important; }
+    .ms-svc,
+    .ms-work,
+    .ms-process,
+    .ms-quote,
+    .ms-contact { padding: 32px !important; }
+    .ms-hero h1 { font-size: 48px !important; }
+
+    /* Keep sections on their own page */
+    #hero, #services, #work, #process, #quote, #contact, .ms-footer {
+      break-before: page;
+      break-inside: avoid-page;
+    }
+    #hero { break-before: auto; }
+
+    /* Avoid splitting cards mid-page */
+    .svc-card, .work-card, .ms-process .steps li, .ms-quote blockquote {
+      break-inside: avoid-page;
+    }
+
+    /* Remove hover lifts */
+    .svc-card:hover, .work-card:hover { transform: none !important; box-shadow: none !important; }
+
+    /* Contact form — no interaction needed on paper */
+    .ms-contact input, .ms-contact textarea { background: #fff !important; }
+    .ms-contact .btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="root" class="ms-site" data-screen-label="Marketing home (print)"></div>
+
+<script type="text/babel" src="Nav.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="Services.jsx"></script>
+<script type="text/babel" src="Work.jsx"></script>
+<script type="text/babel" src="Sections.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function App() {
+  useEffect(() => {
+    // Wait for fonts + a settle buffer, then trigger print
+    const go = async () => {
+      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+      await new Promise(r => setTimeout(r, 500));
+      window.print();
+    };
+    go();
+  }, []);
+
+  return (
+    <React.Fragment>
+      <Nav active="Home" onNavigate={() => {}} />
+      <div id="hero"><Hero onCTA={() => {}} /></div>
+      <div id="services"><Services /></div>
+      <div id="work"><Work onOpen={() => {}} /></div>
+      <div id="process"><Process /></div>
+      <div id="quote"><Testimonial /></div>
+      <div id="contact"><ContactForm /></div>
+      <Footer />
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

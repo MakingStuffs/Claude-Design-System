@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Border radii" subtitle="12 · 14 · 16 · 24 · full" viewport="700x170" -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Radii & shape</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:var(--font-sans);color:var(--fg);}
+  .wrap{padding:20px 24px;display:flex;gap:14px;align-items:flex-end;}
+  .tile{width:90px;height:90px;background:#BBF7D0;display:flex;align-items:flex-end;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#14532D;padding-bottom:8px;box-shadow:var(--shadow-sm);}
+  .lbl{font-size:11px;color:var(--muted-fg);margin-top:6px;text-align:center;}
+  .col{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .col b{font-size:12px;color:var(--fg-heading);}
+</style></head>
+<body>
+  <div class="wrap">
+    <div class="col"><div class="tile" style="border-radius:12px">12</div><b>sm</b><div class="lbl">tags · badges</div></div>
+    <div class="col"><div class="tile" style="border-radius:14px">14</div><b>md</b><div class="lbl">buttons · inputs</div></div>
+    <div class="col"><div class="tile" style="border-radius:16px">16</div><b>base</b><div class="lbl">cards · containers</div></div>
+    <div class="col"><div class="tile" style="border-radius:24px">24</div><b>2xl</b><div class="lbl">feature cards</div></div>
+    <div class="col"><div class="tile" style="border-radius:9999px">full</div><b>full</b><div class="lbl">avatars · pills</div></div>
+  </div>
+</body></html>
